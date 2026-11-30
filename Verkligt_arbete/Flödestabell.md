@@ -38,7 +38,7 @@ Riktningen anges sett från målservern. Varje F-rad blir två nft-regler med sa
 | D4 | ut | min server | ntp3.hetzner.de 213.239.239.166 | udp/123 | tillåt | Tidssynk (NTP), krävs för spårbara loggar. Bara den server som chrony använder (`chronyc -n sources`). |
 | D5 | ut | min server | log 172.20.1.58 | tcp/6514 | tillåt | Loggar till den gemensamma loggservern |
 | D6 | ut | min server (udp/68) | DHCP (udp/67) | udp | tillåt | DHCP-förnyelse på alla nätkort |
-| D7 | ut | min server | internet, inte 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | tcp/443 | tillåt | Paketuppdateringar (dnf). dnf väljer spegel via mirrorlist, så det finns ingen fast adress. Interna nät och teamnätet är stängda. |
+| D7 | ut | min server | dl.rockylinux.org 146.75.122.132 | tcp/443 | tillåt | Paketuppdateringar (dnf). Repo-filerna pekar på dl.rockylinux.org (baseurl) i stället för mirrorlist, så dnf använder alltid samma server. All annan 443 ut nekas. Byter servern adress slutar uppdateringarna fungera tills regeln ändras. |
 | D8 | in | valfri | min server | icmp echo-request, max 5/s | tillåt | Felsökning med ping |
 | D9 | in | ctf 172.20.1.10 | Webb 10.40.7.66 | tcp/80 | tillåt | Kursens kontroll hämtar webbsidan /zon/ (U7.2), bara på webbservern |
 | D10 | in | ctf 172.20.1.10 | min server | tcp/7540 | tillåt | Kursens kontroll når zonvakt (U7.3). Porten är 7500 + elevnummer. |
