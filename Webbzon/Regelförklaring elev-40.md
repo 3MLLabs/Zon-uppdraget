@@ -1,6 +1,6 @@
 # Regelförklaring – elev-40 (webbservern, 10.40.7.66)
 
-Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11, efter att jag ändrade D4 och D7 och tog bort F1. Uppdaterad 30/11: loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: `, teamets format för Wazuh.
+Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11 (D4, D7, F1) och 30/11 (D7 bara dl.rockylinux.org, `ct state invalid drop` i ut, loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: `).
 Varje regel har ett id, till exempel D1 eller F2. Id:t finns också i `Verkligt_arbete/Flödestabell.md`.
 
 ## Så fungerar brandväggen
@@ -52,7 +52,7 @@ Ping behövs för felsökning. Gränsen hindrar någon från att dränka servern
 
 **Loggregeln – `limit rate 10/minute log prefix "nft-drop-in: "`**
 Den står sist. Allt som når hit har ingen regel släppt in. Regeln skriver en rad i loggen och sedan stoppas paketet.
-Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `nft-drop-in:` gör det lätt att söka: `journalctl -k -g nft-drop-in`. Hela teamet använder samma ord, så att samma filter i Wazuh fungerar för alla servrar.
+Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `nft-drop-in:` gör det lätt att söka: `journalctl -k -g nft-drop-in`.
 
 **F1 (port 443 in) – borttagen 27/11**
 Regeln släppte in krypterad webbtrafik på port 443. Men inget program lyssnar på 443 (jag kontrollerade med `ss -tlnp`). Regeln gjorde alltså ingenting, så jag tog bort den.
@@ -65,11 +65,14 @@ Servern får bara skicka det jag har tillåtit. Om någon tar över servern, kan
 **`ct state established,related accept`**
 Släpper ut svar på samtal som kom in. Utan den här regeln skulle min SSH-session aldrig få svar.
 
+**`ct state invalid drop`**
+Samma som i listan in. Stoppar paket som inte hör till något känt samtal, innan de når reglerna som släpper ut trafik. Tillagd 30/11.
+
 **`oif "lo" accept`**
 Samma som i listan in. Servern får prata med sig själv. `oif` betyder "nätkortet paketet går ut på".
 
 **D3 – DNS till 185.12.64.1 och 185.12.64.2, port 53**
-Servern får fråga efter namn, till exempel vilken adress `mirrors.rockylinux.org` har. Men bara hos Hetzners två DNS-servrar.
+Servern får fråga efter namn, till exempel vilken adress `dl.rockylinux.org` har. Men bara hos Hetzners två DNS-servrar.
 `meta l4proto { tcp, udp }` betyder att både TCP och UDP är tillåtet. DNS använder oftast UDP, men TCP när svaret är stort. `th dport` betyder målporten, och det fungerar för både TCP och UDP.
 
 **D4 – `ip daddr 213.239.239.166 udp dport 123`**
@@ -98,7 +101,7 @@ Det används för felsökning inom teamet.
 
 **Loggregeln – `limit rate 10/minute log prefix "nft-drop-out: "`**
 Allt som servern försöker skicka men inte får, skrivs i loggen och stoppas sedan.
-Det visar om något på servern försöker nå ett ställe det inte får. Exempel: när jag testade port 443 mot loggservern kom det `nft-drop-out:` i loggen.
+Det visar om något på servern försöker nå ett ställe det inte får. Exempel: när jag testade port 443 mot 1.1.1.1 kom det `nft-drop-out:` i loggen.
 
 ## Så kontrollerar jag
 - `sudo nft -c -f /etc/nftables/zon.nft` kontrollerar att filen är rätt skriven, innan jag laddar den.
