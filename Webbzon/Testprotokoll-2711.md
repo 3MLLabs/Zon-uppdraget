@@ -43,16 +43,16 @@ Fil: `testfall-webb.csv`. Förväntat utfall är rättat: alla fyra ska vara tys
 Ej körd från elev-28. Skäl:
 - Testet måste köras på en teamkamrats server, och jag loggar inte in på andras servrar.
 - elev-28 har också default deny ut. Trafiken från appen mot webben stoppas troligen redan där, så testet skulle visa elev-28:s regler, inte mina.
-- Min in-regel är i stället testad från jump (Körning 2): 443 tyst, 8080 tyst, 23 tyst, 80 öppen. Min logg visar `nft-drop-in:` för dessa försök.
+- Min in-regel är i stället testad från jump (Körning 2): 443 tyst, 8080 tyst, 23 tyst, 80 öppen.
 
-Kontroll 30/11: `sudo journalctl -k -g nft-drop-in` visar inga försök från 10.40.7.89.
+Kontroll 30/11: `sudo journalctl -k -g nft-drop-in --since "30 min ago"` visar inga försök från 10.40.7.89.
 
 | id | Port | Varför tyst | Faktiskt |
 |---|---|---|---|
-| F1-borttagen | 443 | F1 borttagen 27/11 | väntar |
-| F2-nek-app | 80 | 10.40.7.89 ligger utanför 10.40.7.0/26 och kommer in på eth2 | väntar |
-| IN8080-nek | 8080 | ingen regel in på 8080 | väntar |
-| SSH-nek | 22 | SSH bara från jump (D1) och ctf (D2) | väntar |
+| F1-borttagen | 443 | F1 borttagen 27/11 | ej körd |
+| F2-nek-app | 80 | 10.40.7.89 ligger utanför 10.40.7.0/26 och kommer in på eth2 | ej körd |
+| IN8080-nek | 8080 | ingen regel in på 8080 | ej körd |
+| SSH-nek | 22 | SSH bara från jump (D1) och ctf (D2) | ej körd |
 
 ## Ändring 30/11: nytt loggprefix
 Loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: ` (teamets format för Wazuh). Där det står `ZON-UT-DROP` ovan gäller det testet 27/11, med det gamla namnet.
