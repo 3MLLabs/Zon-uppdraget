@@ -23,10 +23,11 @@ Riktningen anges sett från målservern. Varje F-rad blir två nft-regler med sa
 
 | Id | Riktning | Källa | Mål | Proto/port | Beslut | Motivering |
 |---|---|---|---|---|---|---|
-| F1 | in | Klient 10.40.7.2 | Webb 10.40.7.66 | tcp/443 | tillåt | Användarna når webbtjänsten krypterat |
+| ~~F1~~ |~~in~~| ~~Klient 10.40.7.2~~| ~~Webb 10.40.7.66~~ | ~~tcp/443~~ |~~tillåt~~ | ~~Användarna når webbtjänsten krypterat~~ |
 | F2 | in | Klient 10.40.7.2 | Webb 10.40.7.66 | tcp/80 | tillåt | Omdirigering till HTTPS |
 | F3 | in | Webb 10.40.7.66 | App 10.40.7.89 | tcp/8080 | tillåt | Webbservern anropar applikationen; bara webbzonen behöver nå appen |
 | F4 | in | App 10.40.7.89 | Databas 10.40.7.73 | tcp/5432 | tillåt | Bara applikationen ska läsa och skriva data; databasen är den känsligaste tillgången |
+
 
 ## D-regler – driftflöden (samma på alla servrar)
 
@@ -40,6 +41,7 @@ Riktningen anges sett från målservern. Varje F-rad blir två nft-regler med sa
 | D6 | ut | min server (udp/68) | DHCP (udp/67) | udp | tillåt | DHCP-förnyelse på alla nätkort |
 | D7 | ut | min server | internet | tcp/443 | tillåt | Paketuppdateringar (dnf) |
 | D8 | in | valfri | min server | icmp echo-request, max 5/s | tillåt | Felsökning med ping |
+| D9 | in | ctf 172.20.1.10 | min server | tcp/80 | tillåt | Kursens kontroll hämtar webbsidan /zon/ (U7.2), bara på webbservern |
 
 
 
