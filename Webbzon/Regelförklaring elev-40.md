@@ -1,6 +1,6 @@
 # Regelförklaring – elev-40 (webbservern, 10.40.7.66)
 
-Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11, efter att jag ändrade D4 och D7 och tog bort F1.
+Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11, efter att jag ändrade D4 och D7 och tog bort F1. Uppdaterad 30/11: loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: `, teamets format för Wazuh.
 Varje regel har ett id, till exempel D1 eller F2. Id:t finns också i `Verkligt_arbete/Flödestabell.md`.
 
 ## Så fungerar brandväggen
@@ -50,9 +50,9 @@ Användarna i teamnätet ska kunna öppna webbsidan.
 Släpper in ping, men högst 5 per sekund. Fler än så stoppas.
 Ping behövs för felsökning. Gränsen hindrar någon från att dränka servern i ping.
 
-**Loggregeln – `limit rate 10/minute log prefix "ZON-IN-DROP "`**
+**Loggregeln – `limit rate 10/minute log prefix "nft-drop-in: "`**
 Den står sist. Allt som når hit har ingen regel släppt in. Regeln skriver en rad i loggen och sedan stoppas paketet.
-Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `ZON-IN-DROP` gör det lätt att söka: `journalctl -k -g ZON-IN-DROP`.
+Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `nft-drop-in:` gör det lätt att söka: `journalctl -k -g nft-drop-in`. Hela teamet använder samma ord, så att samma filter i Wazuh fungerar för alla servrar.
 
 **F1 (port 443 in) – borttagen 27/11**
 Regeln släppte in krypterad webbtrafik på port 443. Men inget program lyssnar på 443 (jag kontrollerade med `ss -tlnp`). Regeln gjorde alltså ingenting, så jag tog bort den.
@@ -96,11 +96,11 @@ Det är bara webbservern som behöver nå appen.
 Servern får pinga datorer i teamnätet.
 Det används för felsökning inom teamet.
 
-**Loggregeln – `limit rate 10/minute log prefix "ZON-UT-DROP "`**
+**Loggregeln – `limit rate 10/minute log prefix "nft-drop-out: "`**
 Allt som servern försöker skicka men inte får, skrivs i loggen och stoppas sedan.
-Det visar om något på servern försöker nå ett ställe det inte får. Exempel: när jag testade port 443 mot loggservern kom det `ZON-UT-DROP` i loggen.
+Det visar om något på servern försöker nå ett ställe det inte får. Exempel: när jag testade port 443 mot loggservern kom det `nft-drop-out:` i loggen.
 
 ## Så kontrollerar jag
 - `sudo nft -c -f /etc/nftables/zon.nft` kontrollerar att filen är rätt skriven, innan jag laddar den.
 - `test.sh` testar om trafiken går igenom eller stoppas. Resultatet finns i `Testprotokoll-2711.md`.
-- `journalctl -k -g ZON-` visar allt som brandväggen har stoppat.
+- `journalctl -k -g nft-drop` visar allt som brandväggen har stoppat.
