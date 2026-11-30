@@ -40,7 +40,7 @@ Alla larm körs varje minut och tittar på de senaste 5 minuterna.
 | T1548.003 | `sudo id` kl. 10:18 | Ja |
 | T1562.004 | `sudo touch /etc/nftables/zon.nft` kl. 10:30 | Ja |
 
-## 2. Triagelogg (12/11, tider i UTC)
+## 2. Triagelogg (12/11 och 30/11, tider i UTC)
 
 | Tid | Larm | Vad jag såg | Slutsats | Beslut |
 |---|---|---|---|---|
@@ -50,6 +50,7 @@ Alla larm körs varje minut och tittar på de senaste 5 minuterna.
 | 12/11 08:53 | TA0008 | Webben försökte nå databasen på port 5432. Brandväggen stoppade det. | Mitt test. | Avfärda. Skäl: mitt `nc` vid samma tid. |
 | 12/11 08:54 | T1548.003 | Jag körde dnf och touch som root. | Mitt adminarbete. | Avfärda. Skäl: min session och mina anteckningar. |
 | 12/11 08:55 | T1562.004 | touch på zon.nft. Reglerna är oförändrade. | Mitt test. | Avfärda. Skäl: `nft list ruleset` är samma som i repot. |
+| 30/11 12:23 | TA0008 | Webben försökte nå appen (10.40.7.89) på port 22. Brandväggen stoppade det och loggade `nft-drop-out:`. | Mitt test efter byte av loggprefix. | Avfärda. Skäl: mitt `timeout 3 bash -c '</dev/tcp/10.40.7.89/22'` vid samma tid. Larmet visar att monitorn fungerar med `nft-drop*`. |
 
 ## 3. Playbooks
 
