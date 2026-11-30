@@ -26,21 +26,21 @@ Varje zon har en egen mapp. Ansvarig per zon: Klient – Sustler · Webb – Mar
 ### Regelverk och spårbarhet
 | Zon | Regelverk | Spårbarhetslista |
 |---|---|---|
-| App | (nftables-regelverk i spårbarhetslistan) | [Appzon/spårbarhet.md](<Appzon/spårbarhet.md>) |
+| App | [Appzon/zon.nft](<Appzon/zon.nft>) | [Appzon/Spårbarhetslista.md](<Appzon/Spårbarhetslista.md>) |
 | Webb | [Webbzon/Zon.nft](<Webbzon/Zon.nft>) · [Regelförklaring](<Webbzon/Regelförklaring elev-40.md>) | [Webbzon/spårbarhet.md](<Webbzon/spårbarhet.md>) |
-| Klient | – | – |
+| Klient | [Klientzon/zon.nft](<Klientzon/zon.nft>) · [Klientzon/nftables](<Klientzon/nftables>) | [Klientzon/sparbarhetslista.md](<Klientzon/sparbarhetslista.md>) |
 
 ### Testprotokoll och verifieringsskript
 | Zon | Protokoll / resultat | Skript |
 |---|---|---|
 | App | [testscript utfall.md](<Appzon/testscript utfall.md>) · [Verifieringsantäckning.md](<Appzon/Verifieringsantäckning.md>) | [testscript.sh](<Appzon/testscript.sh>) |
 | Webb | [Testprotokoll-2711.md](<Webbzon/Testprotokoll-2711.md>) · [verifiering-elev40.md](<Webbzon/verifiering-elev40.md>) | [test.sh](<Webbzon/test.sh>) |
-| Klient | [veriferingsanteckning.md](<Klientzon/veriferingsanteckning.md>) | [Verkligt_arbete/testfall.sh](<Verkligt_arbete/testfall.sh>) |
+| Klient | [testscript utfall.md](<Klientzon/testscript utfall.md>) · [veriferingsanteckning.md](<Klientzon/veriferingsanteckning.md>) | [testscript.sh](<Klientzon/testscript.sh>) |
 
 ### Loggstrategi och skydd av loggkedjan
 | Zon | Loggkällor | Skyddsbeskrivning | Konfiguration |
 |---|---|---|---|
-| App | [Loggkällekarta.md](<Appzon/Loggkällekarta.md>) | [skyddsbeskrivning.md](<Appzon/skyddsbeskrivning.md>) | – |
+| App | [Loggkällekarta.md](<Appzon/Loggkällekarta.md>) | [skyddsbeskrivning.md](<Appzon/skyddsbeskrivning.md>) | [50-conf.md](<Appzon/50-conf.md>) |
 | Webb | [Loggkällekarta.md](<Webbzon/Loggkällekarta.md>) | [skyddsbeskrivning.md](<Webbzon/skyddsbeskrivning.md>) | [90-logg.conf](<Webbzon/90-logg.conf>) |
 | Klient | [loggkallor.md](<Klientzon/loggkallor.md>) | [skyddbeskrivning.md](<Klientzon/skyddbeskrivning.md>) | [50-tls.conf](<Klientzon/50-tls.conf>) |
 | Team | [Verkligt_arbete/loggkällekarta.md](<Verkligt_arbete/loggkällekarta.md>) | | |
@@ -58,17 +58,14 @@ Varje zon har en egen mapp. Ansvarig per zon: Klient – Sustler · Webb – Mar
 |---|---|---|
 | App | [Härdningsrapport.md](<Appzon/Härdningsrapport.md>) | [Hardeninglista.md](<Appzon/Hardeninglista.md>) · [hardening.sh](<Appzon/hardening.sh>) |
 | Webb | [Härdningsrapport elev-40.md](<Webbzon/Härdningsrapport elev-40.md>) | [Härdningslista elev-40.md](<Webbzon/Härdningslista elev-40.md>) · [SELinux-policy](<Webbzon/policy-elev40>) |
-
-### Beslutsunderlag
-| Leverans | Fil |
-|---|---|
-| Beslutsunderlag | – |
+| Klient | [Hardeningreport.md](<Klientzon/Hardeningreport.md>) | [Hardeninglista.md](<Klientzon/Hardeninglista.md>) |
 
 ### AI-stöd
 | Zon | Metodbilaga | AI-logg |
 |---|---|---|
 | App | [Metodbilaga.md](<Appzon/Metodbilaga.md>) | [AI Logg/](<Appzon/AI Logg>) · [Rättelselogg.md](<Appzon/Rättelselogg.md>) |
 | Webb | [Metodbilaga elev-40.md](<Webbzon/Metodbilaga elev-40.md>) | [AI-logg.md](<Webbzon/AI-logg.md>) |
+| Klient | [Metodbilaga.md](<Klientzon/Metodbilaga.md>) | – |
 
 ## Kvarstående
 
