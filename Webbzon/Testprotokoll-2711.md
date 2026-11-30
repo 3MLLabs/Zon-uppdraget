@@ -61,3 +61,43 @@ Observation: elev-28 släpper ut 443 mot teamnätet, och min server stoppar det.
 Slutsats: elev-28:s D7 släpper troligen ut 443 till alla adresser. Den bör snävas in på samma sätt som min D7 (inte interna nät).
 
 Erik körde också testet kl. 13:08 UTC med samma resultat.
+
+## Ändring 30/11: nytt loggprefix
+Loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: ` (teamets format för Wazuh). Där det står `ZON-UT-DROP` ovan gäller det testet 27/11, med det gamla namnet.
+
+Test.sh kört igen 30/11 efter ändringen: 4 av 4 stämmer.
+
+| id | Förväntat | Faktiskt | Tid |
+|---|---|---|---|
+| D5-till | öppen | öppen | 11 ms |
+| D7-nek | tyst | tyst | 3006 ms |
+| UT80-nek | tyst | tyst | 3010 ms |
+| D7-till | öppen | öppen | 30 ms |
+
+Kontroll: `sudo journalctl -k -g nft-drop-out` → 4 rader mot 172.20.1.58 (port 443 och 80, SYN och omsändning).
+
+## Körning 4: 30/11 efter D7 och `ct state invalid drop` i ut
+Ändringar (se Flödestabell.md, Ändringslogg 30/11):
+- D7 släpper bara ut 443 till dl.rockylinux.org (146.75.122.132). Repo-filerna pekar på dl.rockylinux.org i stället för mirrorlist.
+- `ct state invalid drop` tillagd i kedjan ut.
+
+`testfall.csv` uppdaterad: D7-till testar nu dl.rockylinux.org, och ett nytt testfall D7-nek-inet testar att annan 443-trafik till internet stoppas.
+
+Kommando (på elev-40): `./test.sh testfall.csv | tee ~/resultat-3011.csv`
+
+| id | Destination | Regel | Förväntat | Faktiskt | Tid | Stämmer |
+|---|---|---|---|---|---|---|
+| D5-till | 172.20.1.58:6514 | D5 logg TLS | öppen | öppen | 19 ms | Ja |
+| D7-nek | 172.20.1.58:443 | D7 bara dl.rockylinux.org | tyst | tyst | 3013 ms | Ja |
+| UT80-nek | 172.20.1.58:80 | default deny ut | tyst | tyst | 3013 ms | Ja |
+| D7-till | dl.rockylinux.org:443 | D7 dnf | öppen | öppen | 24 ms | Ja |
+| D7-nek-inet | 1.1.1.1:443 | D7 bara dl.rockylinux.org | tyst | tyst | 3005 ms | Ja |
+
+Resultat: 5 av 5 stämmer.
+
+Kontroller:
+- `sudo dnf makecache --refresh` → "Metadata cache created" (dnf fungerar).
+- `sudo journalctl -k -g nft-drop-out | grep 1.1.1.1` → 2 rader 18:29:46–47, OUT=eth0, DPT=443 (SYN och omsändning).
+- `sudo nft list chain inet zon ut` → `ct state invalid drop` är andra regeln.
+
+Obs: mirrors.rockylinux.org:443 är också öppen, eftersom den har samma IP-adress som dl.rockylinux.org (146.75.122.132). Brandväggen ser IP-adresser, inte namn.
