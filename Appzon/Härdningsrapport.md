@@ -1,4 +1,4 @@
-**Härdningsrapport – elev-28 (utkast)**
+**Härdningsrapport – elev-28**
 
 **1. Sammanfattning**
 Servern kör SELinux i enforcing-läge med targeted-policy, och den egna tjänsten zonvakt körs i en egen domän (`zonvakt_t`) under en laddad policymodul. SSH-konfigurationen har skärpts genom att X11Forwarding stängts av. Root-inloggning med lösenord är blockerad. Lösenordsinloggning för vanliga användare är fortfarande tillåten, och det är den största kvarstående risken i SSH-konfigurationen.
