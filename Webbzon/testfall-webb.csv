@@ -1,5 +1,5 @@
 id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
-F1-borttagen,elev-28,10.40.7.66,443,tcp,in,tyst,
-F2-nek-app,elev-28,10.40.7.66,80,tcp,in,tyst,
-IN8080-nek,elev-28,10.40.7.66,8080,tcp,in,tyst,
-SSH-nek,elev-28,10.40.7.66,22,tcp,in,tyst,
+F1-borttagen,elev-28,10.40.7.66,443,tcp,in,tyst,ej_kord
+F2-nek-app,elev-28,10.40.7.66,80,tcp,in,tyst,ej_kord
+IN8080-nek,elev-28,10.40.7.66,8080,tcp,in,tyst,ej_kord
+SSH-nek,elev-28,10.40.7.66,22,tcp,in,tyst,ej_kord
