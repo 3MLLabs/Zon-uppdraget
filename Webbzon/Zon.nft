@@ -13,7 +13,7 @@ table inet zon {
     iifname "eth0" tcp dport 80 accept comment "F2 webb http internet"
     ip saddr 10.40.7.0/26 tcp dport 80 accept comment "F2 webb http klient"
     icmp type echo-request limit rate 5/second accept comment "D8 ping"
-    limit rate 10/minute log prefix "ZON-IN-DROP " level info
+    limit rate 10/minute log prefix "nft-drop-in: " level info
   }
   chain ut {
     type filter hook output priority 0; policy drop;
@@ -26,6 +26,6 @@ table inet zon {
     ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } tcp dport 443 accept comment "D7 dnf, inte interna nät"
     ip daddr 10.40.7.89 tcp dport 8080 accept comment "F3 webb till app"
     ip daddr 10.40.7.0/24 icmp type echo-request accept comment "D8 ping ut till teamet"
-    limit rate 10/minute log prefix "ZON-UT-DROP " level info
+    limit rate 10/minute log prefix "nft-drop-out: " level info
   }
 }
