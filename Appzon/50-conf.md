@@ -1,0 +1,21 @@
+global(
+    DefaultNetstreamDriverCAFile="/etc/pki/rsyslog/ca.pem"
+)
+
+action(
+    type="omfwd"
+    target="172.20.1.58"
+    port="6514"
+    protocol="tcp"
+    StreamDriver="gtls"
+    StreamDriverMode="1"
+    StreamDriverAuthMode="x509/name"
+    StreamDriverPermittedPeers="log.sec.chas-lab.dev"
+    queue.type="LinkedList"
+    queue.filename="fwd"
+    queue.maxDiskSpace="1g"
+    queue.saveOnShutdown="on"
+    action.resumeRetryCount="-1"
+    action.resumeInterval="10"
+    template="RSYSLOG_SyslogProtocol23Format"
+)
