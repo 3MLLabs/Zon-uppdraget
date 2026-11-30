@@ -72,3 +72,24 @@ Tiden ensam räcker inte. Källa och port avgör.
 | 4 | Lateral rörelse | Ny källa / mätpunkt | Logga nya utgående SSH i brandväggen (`ct state new tcp dport 22 log prefix "ZON-UT-SSH "`). Skicka sshd-loggen från alla servrar till loggservern. | Steg 4, 11:14:44 |
 | 5 | DNS-exfiltration | Ny källa + segmentering | Servrarna får bara fråga en intern DNS-server som loggar alla frågor. Monitor på långa eller slumpmässiga namn mot samma okända domän. | Steg 5, 11:14:47 |
 | 6 | Felkonfiguration | Transport | Rätta loggklienten till 6514. Monitor: larm om en server inte har skickat loggar på 10 min. | 11:12:41 |
+
+## Från korrelation till åtgärd
+
+Korrelationen visar en lyckad inloggning från en okänd adress (172.20.1.104, loggrad 11:14:41) efter skanning och lösenordsgissning. Det följer playbooken **T1110 brute force**.
+
+**Beslut: eskalera.** Skäl som går att kontrollera:
+- Lyckad inloggning (5715) efter försöken, från samma källa.
+- Källan är inte jump (172.20.1.2) eller ctf (172.20.1.10), och det fanns inget känt test vid den tiden.
+- Servern öppnade SSH mot .108 under sessionen (paket 694–703).
+
+**Eskalera till:** teamets Slack-kanal och läraren. Underlag: tid (UTC), källa, paketnummer, loggrad och sökningar.
+
+**Åtgärder (efter beslut i teamet):**
+1. Blockera angriparen: `sudo nft insert rule inet zon in ip saddr 172.20.1.104 drop comment "IR T1110 2026-11-18"`
+2. Lås kontot som användes: `sudo usermod -L student`. Byt lösenordet.
+3. Kontrollera vad som hände under sessionen: `last`, `sudo ausearch -k root-cmd -i`
+4. Varna ägaren av .108, eftersom angriparen kan ha kommit in där också.
+5. Stoppa DNS till den okända domänen och kontrollera vad som skickades ut.
+6. Rätta loggklienten till port 6514, så att loggarna når loggservern.
+
+**Efterarbete:** skriv en rad i triageloggen. Ändringsförslagen för luckorna finns i incidentrapporten.
