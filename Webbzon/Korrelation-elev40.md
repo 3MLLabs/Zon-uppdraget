@@ -11,7 +11,7 @@ Underlag för teamet: kontroll av huvudfallet (elev-28). Se också `avvikelselis
 | Felkonfiguration (ej angrepp) | Paket 5–761, 32 SYN mot loggservern tcp/1514 | Ingen | 11:12:41 – 11:15:16 | Ja. Ingen loggning. |
 | 1. Skanning (T1046) | Paket 85–529, 220 portar, 22 och 80 öppna | Ingen | 11:14:18 – 11:14:29 | Ja. Ingen loggning. |
 | 2. Brute force (T1110) | Paket 533 – ca 684, 17 korta SSH-sessioner | Ingen | 11:14:33 – 11:14:37 | Ja. Ingen loggning. |
-| 3. Lyckad inloggning (T1078) | Paket 685, 172.20.1.104 port 48177 | `sshd[50716]: Accepted password for student from 172.20.1.104 port 48177 ssh2` · regel 5715, nivå 3 · nonce a886c6b4 | 11:14:39 (logg 11:14:41) | Nej, loggad. Men larmar inte (nivå 3). |
+| 3. Lyckad inloggning (T1078) | Paket 685, 172.20.1.104 port 48177 | `sshd[50716]: Accepted password for student from 172.20.1.104 port 48177 ssh2` · regel 5715, nivå 3 | 11:14:39 (logg 11:14:41) | Nej, loggad. Men larmar inte (nivå 3). |
 | 4. Lateral rörelse (T1021.004) | Paket 694–703, min server → 172.20.1.108 tcp/22 | Ingen | 11:14:44 | Ja. Ingen loggning. |
 | 5. DNS-exfiltration (T1048) | Paket 706–737, min server → 185.12.64.1 udp/53, 14 namn under *.sync.telemetri-app.net | Ingen | 11:14:47 – 11:14:50 | Ja. Ingen loggning. |
 
