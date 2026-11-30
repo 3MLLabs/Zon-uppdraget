@@ -18,9 +18,11 @@ Alla larm körs varje minut och tittar på de senaste 5 minuterna.
 | Larm | Sökning | Ska inte larma på |
 |---|---|---|
 | T1110 | `location: *elev-40*` och `rule.id` 5710/5712 | Feltryckning på ett konto som finns (ger regel 5760) |
-| TA0008 | `data.action: ZON*` och teamets adresser (.2 .66 .73 .89) | Labbnätet 172.20.x och skannrar från internet |
+| TA0008 | `data.action: nft-drop*` och teamets adresser (.2 .66 .73 .89) | Labbnätet 172.20.x och skannrar från internet |
 | T1548.003 | `audisp-syslog` och `root-cmd` | Cron-jobb och `grub2-set-bootflag` vid inloggning |
 | T1562.004 | `audisp-syslog` och `nft-andring` | Reglerna laddas vid start (`AUID="unset"`) |
+
+30/11: brandväggens loggprefix bytt från `ZON-IN-DROP`/`ZON-UT-DROP` till `nft-drop-in:`/`nft-drop-out:` (teamets format). TA0008-larmet ändrat till `nft-drop*` och testat.
 
 ### Brus (larm som inte är attacker)
 
@@ -31,14 +33,15 @@ Alla larm körs varje minut och tittar på de senaste 5 minuterna.
 | T1548.003 | 336 timmar | 127, mitt eget arbete | Medel när jag arbetar som admin |
 | T1562.004 | 336 timmar | 3 | Låg |
 
-### Test (11/11)
+### Test
 
 | Larm | Vad jag gjorde | Larmade? |
 |---|---|---|
-| T1110 | ctf-testet U6.2 kl. 09:53 | Ja |
-| TA0008 | `nc` från webben till databasen kl. 11:20 | Ja |
-| T1548.003 | `sudo id` kl. 10:18 | Ja |
-| T1562.004 | `sudo touch /etc/nftables/zon.nft` kl. 10:30 | Ja |
+| T1110 | ctf-testet U6.2, 11/11 kl. 09:53 | Ja |
+| TA0008 | `nc` från webben till databasen, 11/11 kl. 11:20 | Ja |
+| T1548.003 | `sudo id`, 11/11 kl. 10:18 | Ja |
+| T1562.004 | `sudo touch /etc/nftables/zon.nft`, 11/11 kl. 10:30 | Ja |
+| TA0008 | `timeout 3 bash -c '</dev/tcp/10.40.7.89/22'`, 30/11 kl. 13:23, efter byte till `nft-drop` | Ja |
 
 ## 2. Triagelogg (12/11 och 30/11, tider i UTC)
 
@@ -71,8 +74,8 @@ Samma steg för alla larm. Fas från NIST står i hakparentes.
 - **Åtgärd** (efter beslut i teamet): blockera källan med nft och lås det nya kontot.
 
 ### TA0008 zonöverträdelse
-- **Sök:** `location: *elev-40* and data.action: ZON*`. Skriv ner källa, mål och port.
-- **UT-DROP** = min server försökte. **IN-DROP** = en annan server försökte.
+- **Sök:** `location: *elev-40* and data.action: nft-drop*`. Skriv ner källa, mål och port.
+- **nft-drop-out** = min server försökte. **nft-drop-in** = en annan server försökte.
 - **Kolla flödestabellen.** Om flödet är tillåtet där är regeln fel, inte trafiken.
 - **Avfärda** om det finns ett känt test med samma källa, mål och port.
 - **Eskalera** om det inte finns något test, eller om många portar eller servrar provas.
