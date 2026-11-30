@@ -46,3 +46,17 @@ Fil: `testfall-webb.csv`. Körs från elev-28 av teamkamrat (jag loggar inte in 
 | F2-nek-app | 80 | 10.40.7.89 ligger utanför 10.40.7.0/26 och kommer in på eth2 | väntar |
 | IN8080-nek | 8080 | ingen regel in på 8080 | väntar |
 | SSH-nek | 22 | SSH bara från jump (D1) och ctf (D2) | väntar |
+
+## Ändring 30/11: nytt loggprefix
+Loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: ` (teamets format för Wazuh). Där det står `ZON-UT-DROP` ovan gäller det testet 27/11, med det gamla namnet.
+
+Test.sh kört igen 30/11 efter ändringen: 4 av 4 stämmer.
+
+| id | Förväntat | Faktiskt | Tid |
+|---|---|---|---|
+| D5-till | öppen | öppen | 11 ms |
+| D7-nek | tyst | tyst | 3006 ms |
+| UT80-nek | tyst | tyst | 3010 ms |
+| D7-till | öppen | öppen | 30 ms |
+
+Kontroll: `sudo journalctl -k -g nft-drop-out` → 4 rader mot 172.20.1.58 (port 443 och 80, SYN och omsändning).
