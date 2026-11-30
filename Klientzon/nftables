@@ -34,7 +34,7 @@ table inet filter {
     # Zonflöden – Hämtas från din externa fil
     include "/etc/nftables/zon.nft"
 
-    limit rate 10/second log prefix "nft-drop-in:" counter
+    limit rate 10/second log prefix "nft-drop-in: " counter
   }
 
   chain forward {
@@ -57,6 +57,6 @@ table inet filter {
     ip daddr $WEBB tcp dport 443 accept comment "F1 klient till webb https"
     ip daddr $WEBB tcp dport 80 accept comment "F2 klient till webb http"
 
-    limit rate 10/second log prefix "nft-drop-out:" counter
+    limit rate 10/second log prefix "nft-drop-out: " counter
   }
 }
