@@ -38,32 +38,24 @@ Sammanfattning från test.sh: 4 testfall, 4 stämmer, 0 avviker.
 Före ändringen gav F1-till "avvisad": regeln släppte in 443, men inget lyssnade, så servern svarade med RST. Nu är det tyst, eftersom nftables släpper paketet.
 
 ## Körning 3: inkommande från elev-28 (10.40.7.89)
-Fil: `testfall-webb.csv`. Förväntat utfall är rättat: alla fyra ska vara tysta, eftersom 10.40.7.89 inte ligger i klientzonen (10.40.7.0/26) och ingen in-regel släpper den.
+Fil: `testfall-webb.csv`. Kört av Erik på elev-28, 30/11 kl. 13:19 UTC (jag loggar inte in på andras servrar).
 
-Ej körd från elev-28. Skäl:
-- Testet måste köras på en teamkamrats server, och jag loggar inte in på andras servrar.
-- elev-28 har också default deny ut. Trafiken från appen mot webben stoppas troligen redan där, så testet skulle visa elev-28:s regler, inte mina.
-- Min in-regel är i stället testad från jump (Körning 2): 443 tyst, 8080 tyst, 23 tyst, 80 öppen.
+| id | Port | Förväntat | Faktiskt | Tid | Stämmer |
+|---|---|---|---|---|---|
+| F1-borttagen | 443 | tyst | tyst | 3009 ms | Ja |
+| F2-nek-app | 80 | tyst | tyst | 3008 ms | Ja |
+| IN8080-nek | 8080 | tyst | tyst | 3006 ms | Ja |
+| SSH-nek | 22 | tyst | tyst | 3011 ms | Ja |
 
-Kontroll 30/11: `sudo journalctl -k -g nft-drop-in --since "30 min ago"` visar inga försök från 10.40.7.89.
+**Vem stoppade trafiken?** Trafiken passerar två brandväggar: elev-28 ut och elev-40 in. Varje försök finns i en av loggarna (SYN + omsändning).
 
-| id | Port | Varför tyst | Faktiskt |
+| Tid (UTC) | Port | Logg | Stoppad av |
 |---|---|---|---|
-| F1-borttagen | 443 | F1 borttagen 27/11 | ej körd |
-| F2-nek-app | 80 | 10.40.7.89 ligger utanför 10.40.7.0/26 och kommer in på eth2 | ej körd |
-| IN8080-nek | 8080 | ingen regel in på 8080 | ej körd |
-| SSH-nek | 22 | SSH bara från jump (D1) och ctf (D2) | ej körd |
+| 13:19:39 | 443 | `nft-drop-in:` på elev-40 | elev-40 (F1 borttagen) |
+| 13:19:42 | 80 | `nft-drop-out:` på elev-28 | elev-28 (default deny ut) |
+| 13:19:45 | 8080 | `nft-drop-out:` på elev-28 | elev-28 (default deny ut) |
+| 13:19:48 | 22 | `nft-drop-out:` på elev-28 | elev-28 (default deny ut) |
 
-## Ändring 30/11: nytt loggprefix
-Loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: ` (teamets format för Wazuh). Där det står `ZON-UT-DROP` ovan gäller det testet 27/11, med det gamla namnet.
-
-Test.sh kört igen 30/11 efter ändringen: 4 av 4 stämmer.
-
-| id | Förväntat | Faktiskt | Tid |
-|---|---|---|---|
-| D5-till | öppen | öppen | 11 ms |
-| D7-nek | tyst | tyst | 3006 ms |
-| UT80-nek | tyst | tyst | 3010 ms |
-| D7-till | öppen | öppen | 30 ms |
-
-Kontroll: `sudo journalctl -k -g nft-drop-out` → 4 rader mot 172.20.1.58 (port 443 och 80, SYN och omsändning).
+Observation: elev-28 släpper ut 443 mot teamnätet, och min server stoppar det. Det bevisar att F1 är borta även inifrån teamnätet.
+Slutsats: elev-28:s D7 släpper troligen ut 443 till alla adresser. Den bör snävas in på samma sätt som min D7 (inte interna nät).
+Erik körde också testet kl. 13:08 UTC med samma resultat.
