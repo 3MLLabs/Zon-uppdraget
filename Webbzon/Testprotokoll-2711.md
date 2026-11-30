@@ -38,7 +38,14 @@ Sammanfattning från test.sh: 4 testfall, 4 stämmer, 0 avviker.
 Före ändringen gav F1-till "avvisad": regeln släppte in 443, men inget lyssnade, så servern svarade med RST. Nu är det tyst, eftersom nftables släpper paketet.
 
 ## Körning 3: inkommande från elev-28 (10.40.7.89)
-Fil: `testfall-webb.csv`. Körs från elev-28 av teamkamrat (jag loggar inte in på annans server).
+Fil: `testfall-webb.csv`. Förväntat utfall är rättat: alla fyra ska vara tysta, eftersom 10.40.7.89 inte ligger i klientzonen (10.40.7.0/26) och ingen in-regel släpper den.
+
+Ej körd från elev-28. Skäl:
+- Testet måste köras på en teamkamrats server, och jag loggar inte in på andras servrar.
+- elev-28 har också default deny ut. Trafiken från appen mot webben stoppas troligen redan där, så testet skulle visa elev-28:s regler, inte mina.
+- Min in-regel är i stället testad från jump (Körning 2): 443 tyst, 8080 tyst, 23 tyst, 80 öppen. Min logg visar `nft-drop-in:` för dessa försök.
+
+Kontroll 30/11: `sudo journalctl -k -g nft-drop-in` visar inga försök från 10.40.7.89.
 
 | id | Port | Varför tyst | Faktiskt |
 |---|---|---|---|
