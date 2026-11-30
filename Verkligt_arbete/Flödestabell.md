@@ -50,3 +50,6 @@ Riktningen anges sett från målservern. Varje F-rad blir två nft-regler med sa
 | 27/11 | D4 | Från "internet" till bara 213.239.239.166 | `chronyc burst 2/2` → svar kommer igenom |
 | 27/11 | D7 | Från "internet" till internet utom interna nät | `dnf makecache --refresh` fungerar. Test mot 172.20.1.58:443 → tyst. |
 | 27/11 | F1 | Borttagen på webbservern | `ss -tlnp` → inget på 443. `nft list chain inet zon in` → ingen dport 443. |
+| 30/11 | D7 | Från "internet utom interna nät" till bara dl.rockylinux.org (146.75.122.132). Repo-filerna: mirrorlist → baseurl https://dl.rockylinux.org. | `dnf makecache --refresh` fungerar. Test mot 1.1.1.1:443 → tyst + `nft-drop-out:`. test.sh 5/5. |
+| 30/11 | – (kedjan ut) | `ct state invalid drop` tillagd i kedjan ut, som i kedjan in | `nft list chain inet zon ut`. test.sh 5/5. |
+| 30/11 | – (loggning) | Loggprefix `ZON-IN-DROP`/`ZON-UT-DROP` → `nft-drop-in:`/`nft-drop-out:` (teamets format för Wazuh) | `journalctl -k -g nft-drop-out`. TA0008-monitorn larmade på test. |
