@@ -57,5 +57,7 @@ Fil: `testfall-webb.csv`. Kört av Erik på elev-28, 30/11 kl. 13:19 UTC (jag lo
 | 13:19:48 | 22 | `nft-drop-out:` på elev-28 | elev-28 (default deny ut) |
 
 Observation: elev-28 släpper ut 443 mot teamnätet, och min server stoppar det. Det bevisar att F1 är borta även inifrån teamnätet.
+
 Slutsats: elev-28:s D7 släpper troligen ut 443 till alla adresser. Den bör snävas in på samma sätt som min D7 (inte interna nät).
+
 Erik körde också testet kl. 13:08 UTC med samma resultat.
