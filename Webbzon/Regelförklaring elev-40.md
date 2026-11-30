@@ -84,9 +84,9 @@ Den gamla porten 514 skickade loggar i klartext. Den används inte längre.
 Servern får förnya sin adress (DHCP).
 Utan den här regeln kan servern tappa sin adress efter en tid.
 
-**D7 – `ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } tcp dport 443`**
-Servern får använda krypterad webbtrafik (port 443) ut mot internet, men inte mot interna nät. `!=` betyder "inte". De tre adressområdena är de interna nät som också omfattar teamnätet och kursnätet.
-Regeln behövs för `dnf`, som hämtar uppdateringar. dnf väljer själv en server bland många, så det finns ingen fast adress att skriva in. Förut fick servern nå 443 överallt, också hos teamkamraterna.
+**D7 – `ip daddr 146.75.122.132 tcp dport 443`**
+Servern får använda krypterad webbtrafik (port 443), men bara till dl.rockylinux.org, Rockys officiella server.
+Regeln behövs för `dnf`, som hämtar uppdateringar. Förut valde dnf en slumpad spegel ur en mirrorlist, så det fanns ingen fast adress, och 443 var öppen mot hela internet. Nu pekar repo-filerna direkt på dl.rockylinux.org, så all annan 443-trafik ut stoppas. Priset: byter servern adress slutar uppdateringarna fungera tills jag ändrar regeln.
 
 **F3 – `ip daddr 10.40.7.89 tcp dport 8080`**
 Webbservern får prata med app-servern på port 8080.
