@@ -1,0 +1,5 @@
+#!/usr/sbin/nft -f
+
+# Inkluderade zonregler för klientzonen
+ip saddr 10.40.7.10 tcp dport 22 accept comment "Zonflöde - Tillåt SSH från klient"
+ip saddr 10.40.7.10 tcp dport 80 accept comment "Zonflöde - Tillåt HTTP från klient"
