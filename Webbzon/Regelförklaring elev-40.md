@@ -38,6 +38,10 @@ ctf hämtar min webbsida för att kontrollera uppgift U7.2.
 Släpper in trafik på port 7540 från ctf.
 ctf kontrollerar mitt program zonvakt (U7.3). Porten är 7500 plus mitt elevnummer 40.
 
+**D11 – `ip saddr 172.20.1.203 tcp dport 80`**
+Släpper in webbtrafik (port 80) från 172.20.1.203, som är en intern kontrolladress i kursen.
+ctf använder adressen i U9.1 för att testa att filtret släpper igenom en tjänst och stoppar en annan. Regeln gäller bara den adressen och bara port 80. Tillagd 1/12.
+
 **F2 – `iifname "eth0" tcp dport 80`**
 Släpper in webbtrafik (port 80) som kommer från internet. `eth0` är serverns nätkort mot internet.
 Jag använder nätkortet i stället för en adress, eftersom alla adresser på internet ska kunna se webbsidan.
