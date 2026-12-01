@@ -101,3 +101,14 @@ Kontroller:
 - `sudo nft list chain inet zon ut` → `ct state invalid drop` är andra regeln.
 
 Obs: mirrors.rockylinux.org:443 är också öppen, eftersom den har samma IP-adress som dl.rockylinux.org (146.75.122.132). Brandväggen ser IP-adresser, inte namn.
+
+## Körning 5: 1/12, slutkedjan i CTF (U9.1–U9.3)
+Syfte: visa att segmenteringen, loggkedjan och larmet fungerar i drift, som i demon. Ctf-servern gör testerna.
+
+| Labb | Vad ctf testade | Resultat | Varför |
+|---|---|---|---|
+| U9.1 | Från 172.20.1.203: port 7540 ska stoppas, port 80 ska svara | Godkänd | 7540: D10 släpper bara in ctf (172.20.1.10), så policy drop stoppar .203. 80: ny regel D11 (se Flödestabell.md, ändringslogg 1/12). |
+| U9.2 | En händelse på servern ska nå loggservern över TLS, och klockan ska vara synkad | Godkänd | `ss` visade anslutning till 172.20.1.58:6514. `chronyc tracking`: ntp3.hetzner.de, Leap status Normal. |
+| U9.3 | 8 misslyckade SSH-inloggningar från 172.20.1.10 ska ge larm | Godkänd | 8 träffar (regel 5710) i Discover kl. 15:38. Monitorn T1110 larmade efter cirka 3 minuter. |
+
+Lärdom: den första kontrollen av U9.3 direkt efter start gav "ingen monitor har larmat". Monitorn kör en gång per minut, så man måste vänta minst en körning.
