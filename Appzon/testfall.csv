@@ -1,4 +1,4 @@
-  GNU nano 5.6.1                                                                                                                                                    testfall.csv                                                                                                                                                               
+                                                                                                                                                   
 id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
 F1-nek-app,elev-28,10.40.7.66,443,tcp,ut,tyst,tyst
 F1-nek,elev-28,10.40.7.66,8080,tcp,ut,tyst,tyst
