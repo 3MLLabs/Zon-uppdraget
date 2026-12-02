@@ -5,9 +5,9 @@
 | Källa | Var / hur den läses | Exempelrad | Fråga | Rotation | Bakåt | Tid |
 |---|---|---|---|---|---|---|
 | sshd, sudo | `/var/log/secure` · `sudo tail /var/log/secure` | `Nov  3 12:51:10 elev-40 sudo[11566]: … session closed for user root` | Vem loggade in eller blev root? | varje vecka, 4 filer | ca 5 veckor | `Nov  3 12:51:10` – inget år, ingen tidszon |
-| Brandväggen | journalen, `/var/log/messages` · `sudo journalctl -k -g ZON-` | `Nov 03 12:23:39 elev-40 kernel: ZON-IN-DROP … SRC=10.40.7.89 DST=10.40.7.66 DPT=443 SYN` | Vem försökte nå servern utan lov? | varje vecka, 4 filer | ca 5 veckor | samma |
+| Brandväggen | journalen, `/var/log/messages` · `sudo journalctl -k -g nft-drop` | `Nov 30 12:23:39 elev-40 kernel: nft-drop-out: … SRC=10.40.7.66 DST=10.40.7.89 DPT=22 SYN` | Vem försökte nå servern, eller nå ut, utan lov? | varje vecka, 4 filer | ca 5 veckor | samma |
 | systemd | `/var/log/messages` · `sudo tail /var/log/messages` | `Nov  3 12:39:49 elev-40 systemd[11511]: Finished Cleanup …` | Stoppades en tjänst? | varje vecka, 4 filer | ca 5 veckor | samma |
-| journald | `/run/log/journal` (minnet) · `journalctl` | Samma rader som secure och messages – räknas en gång | Vad hände sedan omstart? | ingen | sedan 28/10, raderas vid omstart | mikrosekunder, UTC |
+| journald | `/run/log/journal` (minnet) · `journalctl` | Samma rader som secure och messages – räknas en gång | Vad hände sedan omstart? | ingen | sedan senaste omstart, raderas vid omstart | mikrosekunder, UTC |
 | auditd | `/var/log/audit/audit.log` · `sudo ausearch -i` | `type=USER_START msg=audit(1793710645.126:2026): uid=1000 auid=1000 … exe="/usr/bin/sudo"` | Vem gjorde vad som root? | efter storlek | beror på mängd | epoktid + serienummer |
 | Apache | `/var/log/httpd/access_log` · `sudo tail /var/log/httpd/access_log` | `91.92.40.240 - - [03/Nov/2026:12:40:01 +0000] "GET / HTTP/1.1" 200` | Vem besökte webben? | varje vecka, 4 filer | ca 5 veckor | med år och tidszon |
 | cron | `/var/log/cron` · `sudo tail /var/log/cron` | `Nov  3 12:01:01 elev-40 CROND[11346]: (root) CMDEND …` | Körs ett jobb? | varje vecka, 4 filer | ca 5 veckor | inget år, ingen tidszon |
@@ -15,15 +15,17 @@
 
 Centralt sparas raderna i RFC 5424: med år, mikrosekunder och tidszon.
 
+Brandväggens loggprefix ändrades 30/11 från `ZON-IN-DROP`/`ZON-UT-DROP` till `nft-drop-in:`/`nft-drop-out:` (teamets format för Wazuh). Se `Verkligt_arbete/Flödestabell.md`, ändringslogg 30/11.
+
 ## Del 2 – Fem frågor
 
 | # | Fråga | Källor | Går idag? |
 |---|---|---|---|
-| 1 | Vilka konton loggade in med SSH på elev-40 de senaste 30 dagarna, och varifrån? | sshd | ✅ |
-| 2 | Vem körde kommandon som root på elev-40 natten till 3/11 kl 00–06, och vilka? | sudo, auditd (`root-cmd`) | ✅ Från 3/11 – auditd skickas centralt |
-| 3 | Vilka adresser försökte nå elev-40 på stängda portar under vecka 45? | brandväggen | ✅ |
-| 4 | Vem ändrade `/etc/nftables/zon.nft` den 3/11, och när? | auditd (`nft-andring`), sudo | ✅ Från 3/11 – auditregel och central insamling |
-| 5 | Mellan 1 och 9 november: när slutade elev-40 skicka loggar, och vem stoppade rsyslog? | systemd, sudo | ⚠️ Delvis – tystnaden syns bara som saknade rader |
+| 1 | Vilka konton loggade in med SSH på elev-40 de senaste 30 dagarna, och varifrån? | sshd | Ja |
+| 2 | Vem körde kommandon som root på elev-40 natten till 3/11 kl 00–06, och vilka? | sudo, auditd (`root-cmd`) | Ja, från 3/11 – auditd skickas centralt |
+| 3 | Vilka adresser försökte nå elev-40 på stängda portar under vecka 45? | brandväggen | Ja |
+| 4 | Vem ändrade `/etc/nftables/zon.nft` den 3/11, och när? | auditd (`nft-andring`), sudo | Ja, från 3/11 – auditregel och central insamling |
+| 5 | Mellan 1 och 9 november: när slutade elev-40 skicka loggar, och vem stoppade rsyslog? | systemd, sudo | Delvis – tystnaden syns bara som saknade rader |
 
 **Skickas centralt:** systemlogg, inloggningar, brandväggen och auditd. Över TLS 6514, med kö på disk.
 
@@ -74,4 +76,4 @@ auditd roteras inte av logrotate, utan efter storlek i `/etc/audit/auditd.conf`.
    Specifying boot ID or boot offset has no effect, no persistent journal was found.
    ```
 2. Root kan ändra eller radera filerna.
-3. Filerna raderas efter ca 5 veckor. Kravet är minst 6 månader.
+3. Filerna raderas efter ca 5 veckor. Det är för kort: ett intrång kan pågå i veckor innan någon märker det, och en slutrapport ska lämnas en månad efter incidentanmälan (cybersäkerhetslagen 2 kap. 8 §). MCFFS 4 kap. 21 § anger ingen fast tid, bara att loggarna ska sparas så länge de behövs för att utreda. Vi har valt minst 6 månader centralt.
