@@ -23,7 +23,7 @@ Riktningen anges sett från målservern. Varje F-rad blir två nft-regler med sa
 
 | Id | Riktning | Källa | Mål | Proto/port | Beslut | Motivering |
 |---|---|---|---|---|---|---|
-| F1 | in | Klient 10.40.7.2 | Webb 10.40.7.66 | tcp/443 | nekas (borttagen 27/11) | Ingen tjänst lyssnar på 443 (`ss -tlnp`). En öppen regel utan tjänst gör ingenting. Läggs tillbaka om TLS sätts upp i httpd. |
+| F1 | in | Klient 10.40.7.0/26 | Webb 10.40.7.66 | tcp/443 | tillåt | Användarna når webbtjänsten krypterat (https). Webbservern kör mod_ssl med eget certifikat sedan 2/12. Bara från klientzonen, inte från internet. |
 | F2 | in | Klient 10.40.7.2 | Webb 10.40.7.66 | tcp/80 | tillåt | Användarna når webbtjänsten (http) |
 | F3 | in | Webb 10.40.7.66 | App 10.40.7.89 | tcp/8080 | tillåt | Webbservern anropar applikationen; bara webbzonen behöver nå appen |
 | F4 | in | App 10.40.7.89 | Databas 10.40.7.73 | tcp/5432 | tillåt | Bara applikationen ska läsa och skriva data; databasen är den känsligaste tillgången |
