@@ -58,8 +58,9 @@ Ping behövs för felsökning. Gränsen hindrar någon från att dränka servern
 Den står sist. Allt som når hit har ingen regel släppt in. Regeln skriver en rad i loggen och sedan stoppas paketet.
 Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `nft-drop-in:` gör det lätt att söka: `journalctl -k -g nft-drop-in`.
 
-**F1 (port 443 in) – borttagen 27/11**
-Regeln släppte in krypterad webbtrafik på port 443. Men inget program lyssnar på 443 (jag kontrollerade med `ss -tlnp`). Regeln gjorde alltså ingenting, så jag tog bort den.
+**F1 – `ip saddr 10.40.7.0/26 tcp dport 443`**
+Släpper in krypterad webbtrafik (https, port 443), men bara från klientzonen (10.40.7.0 till 10.40.7.63).
+Den 27/11 tog jag bort regeln, eftersom inget lyssnade på 443. Den 2/12 installerade jag mod_ssl, så nu lyssnar webbservern på 443 med ett eget certifikat. Då gör regeln nytta igen. Från internet är 443 fortfarande stängd, eftersom bara användarna i teamnätet behöver https.
 
 ## Listan ut – trafik från servern
 
