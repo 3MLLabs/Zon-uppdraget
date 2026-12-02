@@ -1,6 +1,6 @@
 id,forvantat,faktiskt
 ---
-F1-till,open,tyst (3002 ms)
+F1-till,open,open (5 ms)
 ---
 F2-till,open,open (8 ms)
 ---
