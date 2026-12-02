@@ -17,3 +17,4 @@ F3-till,open,tyst (3003 ms)
 F3-till,open,tyst (3003 ms)
 ---
 F4-till,open,tyst (3003 ms)
+---
