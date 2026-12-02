@@ -1,4 +1,7 @@
 id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+F3-till,elev-40,10.40.7.89,8080,tcp,ut,avvisad,avvisad
+F3-nek,elev-40,10.40.7.89,22,tcp,ut,tyst,tyst
+F4-nek-webb,elev-40,10.40.7.73,5432,tcp,ut,tyst,tyst
 D5-till,elev-40,172.20.1.58,6514,tcp,ut,oppen,oppen
 D7-nek,elev-40,172.20.1.58,443,tcp,ut,tyst,tyst
 UT80-nek,elev-40,172.20.1.58,80,tcp,ut,tyst,tyst
