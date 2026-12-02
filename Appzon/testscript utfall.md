@@ -51,15 +51,22 @@ F4-nek-klient,elev-42,10.40.7.73,5432,tcp,in,tyst,tyst
 ## Utfall Webb
 ```
 id,forvantat,faktiskt
-F1-borttagen,tyst,tyst (3009 ms)
-F2-nek-app,tyst,tyst (3008 ms)
-IN8080-nek,tyst,tyst (3006 ms)
-SSH-nek,tyst,tyst (3011 ms)
+F3-till,avvisad,avvisad (19 ms)
+F3-nek,tyst,tyst (3006 ms)
+F4-nek-webb,tyst,tyst (3007 ms)
+D5-till,open,open (10 ms)
+D7-nek,tyst,tyst (3008 ms)
+UT80-nek,tyst,tyst (3005 ms)
+D7-till,open,open (37 ms)
+D7-nek-inet,tyst,tyst (3010 ms)
 ```
 
 ### Webbs CSV
 ```
 id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+F3-till,elev-40,10.40.7.89,8080,tcp,ut,avvisad,avvisad 
+F3-nek,elev-40,10.40.7.89,22,tcp,ut,tyst,tyst
+F4-nek-webb,elev-40,10.40.7.73,5432,tcp,ut,tyst,tyst
 D5-till,elev-40,172.20.1.58,6514,tcp,ut,open,open
 D7-nek,elev-40,172.20.1.58,443,tcp,ut,tyst,tyst
 UT80-nek,elev-40,172.20.1.58,80,tcp,ut,tyst,tyst
