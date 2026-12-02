@@ -1,16 +1,9 @@
-### Utfall Webb
-
-Fil: testfall för webbzonen, körd 2/12 på elev-40 (10.40.7.66) efter ändringen av F1, med `./test.sh testfall-team.csv | tee ~/resultat-team-0212.csv`.
-
-| id | Destination | Förväntat | Faktiskt | Tid | Stämmer |
-|---|---|---|---|---|---|
-| F3-till | 10.40.7.89:8080 | avvisad | avvisad | 19 ms | Ja |
-| F3-nek | 10.40.7.89:22 | tyst | tyst | 3006 ms | Ja |
-| F4-nek-webb | 10.40.7.73:5432 | tyst | tyst | 3007 ms | Ja |
-| D5-till | 172.20.1.58:6514 | öppen | öppen | 10 ms | Ja |
-| D7-nek | 172.20.1.58:443 | tyst | tyst | 3008 ms | Ja |
-| UT80-nek | 172.20.1.58:80 | tyst | tyst | 3005 ms | Ja |
-| D7-till | dl.rockylinux.org:443 | öppen | öppen | 37 ms | Ja |
-| D7-nek-inet | 1.1.1.1:443 | tyst | tyst | 3010 ms | Ja |
-
-Resultat: 8 av 8 stämmer. F3-till ger avvisad: brandväggen släpper ut paketet till appen, men inget lyssnar på 8080 där, så appen svarar med RST. F3-nek och F4-nek-webb visar att webben inte når appen på andra portar och inte når databasadressen.
+id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+F3-till,elev-40,10.40.7.89,8080,tcp,ut,avvisad,avvisad
+F3-nek,elev-40,10.40.7.89,22,tcp,ut,tyst,tyst
+F4-nek-webb,elev-40,10.40.7.73,5432,tcp,ut,tyst,tyst
+D5-till,elev-40,172.20.1.58,6514,tcp,ut,oppen,oppen
+D7-nek,elev-40,172.20.1.58,443,tcp,ut,tyst,tyst
+UT80-nek,elev-40,172.20.1.58,80,tcp,ut,tyst,tyst
+D7-till,elev-40,dl.rockylinux.org,443,tcp,ut,oppen,oppen
+D7-nek-inet,elev-40,1.1.1.1,443,tcp,ut,tyst,tyst
