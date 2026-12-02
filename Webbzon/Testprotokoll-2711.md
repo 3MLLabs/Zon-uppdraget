@@ -112,3 +112,16 @@ Syfte: visa att segmenteringen, loggkedjan och larmet fungerar i drift, som i de
 | U9.3 | 8 misslyckade SSH-inloggningar från 172.20.1.10 ska ge larm | Godkänd | 8 träffar (regel 5710) i Discover kl. 15:38. Monitorn T1110 larmade efter cirka 3 minuter. |
 
 Lärdom: den första kontrollen av U9.3 direkt efter start gav "ingen monitor har larmat". Monitorn kör en gång per minut, så man måste vänta minst en körning.
+
+## Körning 6: 2/12, F1 och F2 från klientservern
+Ändring (se Flödestabell.md, ändringslogg 2/12): mod_ssl installerat på webbservern, httpd lyssnar på 443. F1 tillbaka, bara från klientzonen 10.40.7.0/26.
+Syfte: Peters återkoppling. Testerna ska visa att regelverket både stoppar och släpper igenom rätt trafik. Testet körs från klientservern (10.40.7.2) av Sűstler.
+
+| id | Källa | Destination | Regel | Förväntat | Faktiskt | Tid | Stämmer |
+|---|---|---|---|---|---|---|---|
+| F1-till | klient 10.40.7.2 | 10.40.7.66:443 | F1 https klient | öppen | öppen | 5 ms | Ja |
+| F2-till | klient 10.40.7.2 | 10.40.7.66:80 | F2 http klient | öppen | öppen | 8 ms | Ja |
+
+Resultat: 2 av 2 stämmer. Tillsammans med körning 4 (det som ska stoppas) visar testerna att regelverket både stoppar och släpper igenom rätt trafik.
+
+Kontroller på webbservern: `ss -tlnp` → httpd på 443. `curl -k https://localhost/` → 200. `curl http://localhost/zon/kvitto.txt` → 200 (U7.2 fungerar efter uppdateringen).
