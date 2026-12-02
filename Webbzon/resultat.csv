@@ -1,5 +1,9 @@
-id,forvantat,faktiskt,ms,avvikelse
-F1-till,oppen,avvisad,13,AVVIKELSE
-F1-nek,tyst,tyst,3002,
-F2-till,oppen,oppen,4,
-F2-nek,tyst,tyst,3002,
+id,forvantat,faktiskt
+F3-till,avvisad,avvisad (19 ms)
+F3-nek,tyst,tyst (3006 ms)
+F4-nek-webb,tyst,tyst (3007 ms)
+D5-till,oppen,oppen (10 ms)
+D7-nek,tyst,tyst (3008 ms)
+UT80-nek,tyst,tyst (3005 ms)
+D7-till,oppen,oppen (37 ms)
+D7-nek-inet,tyst,tyst (3010 ms)
