@@ -16,18 +16,16 @@ Från `Databaszon/klassificeringslista`:
 | Drift och förvaltning (jump, loggservern) | Hög R och T | Att loggarna eller jump-servern förstörs |
 | Klientzon | Hög K | Att konton eller sessioner stjäls |
 
-## Beslutslistan
-
-| # | Beslut | Vi valde bort | Varför |
-|---|---|---|---|
-| B1 | Tre zoner: klient, webb, app | En zon per server | Samma skyddsbehov inom zonen, färre regler |
-| B2 | Allt stoppas om det inte är tillåtet, in och ut, på varje server | Lita på teamnätet | Molnbrandväggen ser inte intern trafik |
-| B3 | All inloggning via jump | SSH från hela teamnätet | En väg in är lättare att skydda |
-| B4 | Utgående trafik bara till kända mål | Öppet på 443 mot hela internet | En kapad server ska inte kunna skicka data vart som helst |
-| B5 | Vi loggar bara det som svarar på en fråga | Logga allt | Allt går inte att söka i |
-| B6 | Loggarna skickas krypterat till en central server | Klartext eller lokala loggar | Root kan radera lokala loggar |
-| B7 | Larm med tröskel | Larm på varje händelse | För mycket brus |
-| B8 | Ändringar efter incidenten | Stänga 80, 443 och DNS helt | Då slutar webben och uppdateringarna fungera |
+| # | Beslut | Vi valde bort | Varför | Skyddar |
+|---|---|---|---|---|
+| B1 | Tre zoner: klient, webb, app | En zon per server | Samma skyddsbehov inom zonen, färre regler | Applikationszonen (Hög R) |
+| B2 | Allt stoppas om det inte är tillåtet, in och ut, på varje server | Lita på teamnätet | Molnbrandväggen ser inte intern trafik | Alla zoner |
+| B3 | All inloggning via jump | SSH från hela teamnätet | En väg in är lättare att skydda | Drift och förvaltning (Hög R och T) |
+| B4 | Utgående trafik bara till kända mål | Öppet på 443 mot hela internet | En kapad server ska inte kunna skicka data vart som helst | DMZ och applikationszonen |
+| B5 | Vi loggar bara det som svarar på en fråga | Logga allt | Allt går inte att söka i | Kravet att visa vem som gjort vad |
+| B6 | Loggarna skickas krypterat till en central server | Klartext eller lokala loggar | Root kan radera lokala loggar | Loggservern (Hög R) |
+| B7 | Larm med tröskel | Larm på varje händelse | För mycket brus | Kravet att varna inom 24 timmar |
+| B8 | Ändringar efter incidenten | Stänga 80, 443 och DNS helt | Då slutar webben och uppdateringarna fungera | Applikationszonen och loggkedjan |
 
 ---
 
