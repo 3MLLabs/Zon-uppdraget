@@ -13,6 +13,7 @@ table inet zon {
     ip saddr 172.20.1.203 tcp dport 80 accept comment "D11 ctf U9.1 webb från intern adress"
     iifname "eth0" tcp dport 80 accept comment "F2 webb http internet"
     ip saddr 10.40.7.0/26 tcp dport 80 accept comment "F2 webb http klient"
+    ip saddr 10.40.7.0/26 tcp dport 443 accept comment "F1 webb https klient"
     icmp type echo-request limit rate 5/second accept comment "D8 ping"
     limit rate 10/minute log prefix "nft-drop-in: " level info
   }
