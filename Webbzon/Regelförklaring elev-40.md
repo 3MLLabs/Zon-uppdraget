@@ -1,6 +1,6 @@
 # Regelförklaring – elev-40 (webbservern, 10.40.7.66)
 
-Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11 (D4, D7, F1) och 30/11 (D7 bara dl.rockylinux.org, `ct state invalid drop` i ut, loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: `).
+Här förklarar jag varje regel i `Zon.nft` med enkla ord. Uppdaterad 27/11 (D4, D7, F1), 30/11 (D7 bara dl.rockylinux.org, `ct state invalid drop` i ut, loggprefixet heter nu `nft-drop-in: ` och `nft-drop-out: `), 1/12 (D11 för ctf U9.1) och 2/12 (F1 tillbaka med https).
 Varje regel har ett id, till exempel D1 eller F2. Id:t finns också i `Verkligt_arbete/Flödestabell.md`.
 
 ## Så fungerar brandväggen
@@ -50,6 +50,10 @@ Jag använder nätkortet i stället för en adress, eftersom alla adresser på i
 Släpper in webbtrafik från klientzonen, alltså adresserna 10.40.7.0 till 10.40.7.63.
 Användarna i teamnätet ska kunna öppna webbsidan.
 
+**F1 – `ip saddr 10.40.7.0/26 tcp dport 443`**
+Släpper in krypterad webbtrafik (https, port 443), men bara från klientzonen (10.40.7.0 till 10.40.7.63).
+Den 27/11 tog jag bort regeln, eftersom inget lyssnade på 443. Den 2/12 installerade jag mod_ssl, så nu lyssnar webbservern på 443 med ett eget certifikat. Då gör regeln nytta igen. Från internet är 443 fortfarande stängd, eftersom bara användarna i teamnätet behöver https.
+
 **D8 – `icmp type echo-request limit rate 5/second`**
 Släpper in ping, men högst 5 per sekund. Fler än så stoppas.
 Ping behövs för felsökning. Gränsen hindrar någon från att dränka servern i ping.
@@ -57,10 +61,6 @@ Ping behövs för felsökning. Gränsen hindrar någon från att dränka servern
 **Loggregeln – `limit rate 10/minute log prefix "nft-drop-in: "`**
 Den står sist. Allt som når hit har ingen regel släppt in. Regeln skriver en rad i loggen och sedan stoppas paketet.
 Den skriver högst 10 rader per minut, så att ingen kan fylla loggen. Ordet `nft-drop-in:` gör det lätt att söka: `journalctl -k -g nft-drop-in`.
-
-**F1 – `ip saddr 10.40.7.0/26 tcp dport 443`**
-Släpper in krypterad webbtrafik (https, port 443), men bara från klientzonen (10.40.7.0 till 10.40.7.63).
-Den 27/11 tog jag bort regeln, eftersom inget lyssnade på 443. Den 2/12 installerade jag mod_ssl, så nu lyssnar webbservern på 443 med ett eget certifikat. Då gör regeln nytta igen. Från internet är 443 fortfarande stängd, eftersom bara användarna i teamnätet behöver https.
 
 ## Listan ut – trafik från servern
 
