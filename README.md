@@ -65,7 +65,7 @@ Varje zon har en egen mapp. Ansvarig per zon: Klient – Sustler · Webb – Mar
 |---|---|---|
 | App | [Metodbilaga.md](<Appzon/Metodbilaga.md>) | [AI Logg/](<Appzon/AI Logg>) · [Rättelselogg.md](<Appzon/Rättelselogg.md>) |
 | Webb | [Metodbilaga elev-40.md](<Webbzon/Metodbilaga elev-40.md>) | [AI-logg.md](<Webbzon/AI-logg.md>) |
-| Klient | [Metodbilaga.md](<Klientzon/Metodbilaga.md>) | [–](https://github.com/3MLLabs/Zon-uppdraget/tree/main/Klientzon/AI%20logg) |
+| Klient | [Metodbilaga.md](<Klientzon/Metodbilaga.md>) | [(https://github.com/3MLLabs/Zon-uppdraget/tree/main/Klientzon/AI%20logg)] |
 
 ## Kvarstående
 
