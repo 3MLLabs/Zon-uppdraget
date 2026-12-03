@@ -43,7 +43,7 @@ Fullständigt underlag: [Verkligt_arbete/Beslutunderlag.md](<Verkligt_arbete/Bes
 |---|---|---|
 | App | [Appzon/zon.nft](<Appzon/zon.nft>) | [Appzon/Spårbarhetslista.md](<Appzon/Spårbarhetslista.md>) |
 | Webb | [Webbzon/Zon.nft](<Webbzon/Zon.nft>) · [Regelförklaring](<Webbzon/Regelförklaring elev-40.md>) | [Webbzon/spårbarhet.md](<Webbzon/spårbarhet.md>) |
-| Klient | [Klientzon/zon.nft](<Klientzon/zon.nft>) · [Klientzon/nftables](<Klientzon/nftables>) | [Klientzon/sparbarhetslista.md](<Klientzon/sparbarhetslista.md>) |
+| Klient | [Klientzon/nftables](<Klientzon/nftables>) | [Klientzon/sparbarhetslista.md](<Klientzon/sparbarhetslista.md>) |
 
 ### Testprotokoll och verifieringsskript
 | Zon | Protokoll / resultat | Skript |
