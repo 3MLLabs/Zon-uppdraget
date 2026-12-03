@@ -25,7 +25,7 @@ dokumenteras i rättningslistan.
 | 3 | IP-adressplan | `Verkligt_arbete/adressplan.md` | Victor (har lämnat teamet) | V |
 | 4 | Zonmodell med flödestabell | `Verkligt_arbete/Flödestabell.md` (gällande), `Appzon/lateralindelning.md`. Äldre versioner: `Appzon/Flödestabell.md`, `Webbzon/flödestabell-labb.md` | Martin, Erik L. | V |
 | 5 | Regelverk med spårbarhetslista | `Appzon/zon.nft` + `Appzon/Spårbarhetslista.md`, `Webbzon/Zon.nft` + `Webbzon/spårbarhet.md`, `Klientzon/nftables` + `Klientzon/sparbarhetslista.md` | Erik L. (App), Martin (Webb), Sustler (Klient) | K |
-| 6 | Testprotokoll med verifieringsskript | `Appzon/testscript.sh` + `Appzon/testscript utfall.md`, `Webbzon/test.sh` + `Webbzon/Testprotokoll-2711.md`, `Klientzon/testscript.sh` + `Klientzon/testscript utfall.md`, `Verkligt_arbete/testfall.md` | Erik L., Martin, Sustler | K |
+| 6 | Testprotokoll med verifieringsskript | `Appzon/testscript.sh` + `Appzon/testscript utfall.md`, `Webbzon/test.sh` + `Webbzon/Testprotokoll-2711.md`, `Klientzon/testscript.sh` + `Klientzon/testscript utfall.md` | Erik L., Martin, Sustler | K |
 | 7 | Loggstrategi | Urval och motivering: `Appzon/Loggkällekarta.md`, `Webbzon/Loggkällekarta.md`, `Klientzon/loggkallor.md`. Vidarebefordran, kryptering och lagringstid: skyddsbeskrivningarna (rad 8), avsnitt 2-3. Beslut: `Verkligt_arbete/Beslutunderlag.md` B5-B6 | Erik L., Martin, Sustler | K |
 | 8 | Skyddsbeskrivning av loggkedjan | `Appzon/skyddsbeskrivning.md`, `Webbzon/skyddsbeskrivning.md`, `Klientzon/skyddbeskrivning.md` | Erik L., Martin, Sustler | K |
 | 9 | Detektioner (minst fyra) | `Webbzon/Milstolpe 6 elev40 wazuh.md` (avsnitt 1: T1110, TA0008, T1548.003, T1562.004), `Webbzon/Korrelation-elev40.md` | Martin | K |
@@ -35,7 +35,7 @@ dokumenteras i rättningslistan.
 | 13 | Beslutsunderlag med beslutslista | `Verkligt_arbete/Beslutunderlag.md` | Martin | K |
 | 14 | Metodbilaga för AI-stöd | `Appzon/Metodbilaga.md`, `Webbzon/Metodbilaga elev-40.md`, `Klientzon/Metodbilaga.md` | Erik L., Martin, Sustler | K |
 | 15 | Demons körschema | `Appzon/talarordning team 7 mössorna-1.pdf` | Teamet | K |
-| 16 | Innehållsförteckning och rättningslista | `README.md`, `Leveranslista.md` (detta dokument) | Erik L. | K |
+| 16 | Innehållsförteckning och rättningslista | `README.md`, `Verkligt_arbete/Leveranslista.md` (detta dokument) | Erik L. | K |
 
 ## 2. Korsningstabell
 
