@@ -1,35 +1,54 @@
+  GNU nano 5.6.1                                                                                              /etc/nftables/zon.nft                                                                                               Modified  
+define CTF     = 172.20.1.10
+define LOGSRV  = 172.20.1.58
+define DNS     = { 185.12.64.1, 185.12.64.2 }
+define KLIENT  = 10.40.7.2
+define WEBB    = 10.40.7.66
+define DATABAS = 10.40.7.73
+define APP     = 10.40.7.89
+
 table inet filter {
-        chain input {
-                type filter hook input priority filter; policy drop;
-                ct state established,related accept
-                ct state invalid drop
-                iif "lo" accept
-                tcp dport 21162 log prefix "nft-reject-in " counter packets 0 bytes 0 reject comment "4.5 Rejected"
-                ip saddr 172.20.1.10 tcp dport 29840 accept comment "4.5 Accept"
-                tcp dport 29840 log prefix "nft-drop-in " counter packets 0 bytes 0 drop comment "4.5 Drop all but CTF"
-                ip saddr 172.20.1.2 tcp dport 22 accept comment "D1 SSH from Jump"
-                ip saddr 172.20.1.10 tcp dport 22 accept comment "D2 SSH from CTF"
-                ip saddr 172.20.1.10 tcp dport { 80, 7528 } accept comment "7.2 Kvitto och zonvakt"
-                icmp type echo-request limit rate 5/second burst 5 packets accept comment "D8 ping"
-                ip saddr 10.40.7.66 tcp dport 8080 accept comment "F3 webb till app"
-                limit rate 10/second burst 5 packets log prefix "nft-drop-in: " counter packets 0 bytes 0
-        }
+  chain input {
+    type filter hook input priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iif lo accept
 
-        chain forward {
-                type filter hook forward priority filter; policy drop;
-        }
+    # Driftflöden (D regler och CTF)
+   # tcp dport 21162 log prefix "nft-reject-in " counter reject comment "4.5 Rejected"
+    #ip saddr $CTF tcp dport 29840 accept comment "4.5 Accept"
+    #tcp dport 29840 log prefix "nft-drop-in " counter drop comment "4.5 Drop all but CTF"
+    ip saddr $JUMP tcp dport 22 accept comment "D1 SSH from Jump"
+    ip saddr $CTF tcp dport 22 accept comment "D2 SSH from CTF"
+    ip saddr $CTF tcp dport { 80, 7528 } accept comment "7.2 Kvitto och zonvakt"
+    icmp type echo-request limit rate 5/second burst 5 packets accept comment "D8 ping"
 
-        chain output {
-                type filter hook output priority filter; policy drop;
-                ct state established,related accept
-                oif "lo" accept
-                ip daddr { 185.12.64.1, 185.12.64.2 } meta l4proto { tcp, udp } th dport 53 accept comment "D3 DNS"
-               # udp dport 123 accept comment "D4 NTP"
-                ip daddr 213.239.239.165 udp dport 123 accept comment "D4 NTP"
-                ip daddr 172.20.1.58 tcp dport { 80, 6514 } accept comment "D5 logg till log"
-                udp sport 68 udp dport 67 accept comment "D6 DHCP"
-                tcp dport 443 accept comment "D7 dnf"
-                ip daddr 10.40.7.73 tcp dport 5432 accept comment "F4 app till databas"
-                limit rate 10/second burst 5 packets log prefix "nft-drop-out: " counter packets 0 bytes 0
-        }
+
+    # Zonflöden (F regler)
+    ip saddr $WEBB tcp dport 8080 accept comment "F3 webb till app"
+    limit rate 10/second log prefix "nft-drop-in: " counter
+  } 
+    # Block forwards
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+  } 
+
+  chain output {
+    type filter hook output priority 0; policy drop;
+    ct state established,related accept
+    oif lo accept
+
+    # Driftflöden (D regler)
+    ip daddr $DNS meta l4proto { tcp, udp } th dport 53 accept comment "D3 DNS"
+   # udp dport 123 accept comment "D4 NTP"
+    ip daddr 213.239.239.165 udp dport 123 accept comment "D4 NTP"
+    ip daddr $LOGSRV tcp dport { 80, 6514 } accept comment "D5 logg till log"
+    udp sport 68 udp dport 67 accept comment "D6 DHCP"
+    tcp dport 443 accept comment "D7 dnf"
+    
+
+    # Zonflöden (F regler)
+    ip daddr $DATABAS tcp dport 5432 accept comment "F4 app till databas"
+    limit rate 10/second log prefix "nft-drop-out: " counter
+  }
 }
