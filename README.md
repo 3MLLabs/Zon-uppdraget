@@ -35,7 +35,7 @@ Fullständigt underlag: [Verkligt_arbete/Beslutunderlag.md](<Verkligt_arbete/Bes
 | Leverans | Fil |
 |---|---|
 | Adressplan | [Verkligt_arbete/adressplan.md](<Verkligt_arbete/adressplan.md>) |
-| Zonmodell och flödestabell | [Appzon/Flödestabell.md](<Appzon/Flödestabell.md>) · [Verkligt_arbete/Flödestabell.md](<Verkligt_arbete/Flödestabell.md>) · [Webbzon/flödestabell-labb.md](<Webbzon/flödestabell-labb.md>) |
+| Zonmodell och flödestabell | [Verkligt_arbete/Flödestabell.md](<Verkligt_arbete/Flödestabell.md>) |
 | Zonindelning (översikt) | [Appzon/lateralindelning.md](<Appzon/lateralindelning.md>) |
 
 ### Regelverk och spårbarhet
