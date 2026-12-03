@@ -21,10 +21,7 @@ table inet filter {
     ct state invalid drop
     iif lo accept
 
-    # Driftflöden
-    ip saddr 172.20.1.1 tcp dport 80 accept
-    ip saddr 172.20.1.142 tcp dport 7542 accept
-    ip saddr 172.20.1.10 tcp dport 80 accept
+
     ip saddr 172.20.1.10 tcp dport 7542 accept comment "D10 zonvakt"
     ip saddr $JUMP tcp dport 22 accept comment "D1 SSH från jump"
     ip saddr $CTF tcp dport 22 accept comment "D2 kontroll från ctf"
