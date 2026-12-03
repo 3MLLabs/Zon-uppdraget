@@ -1,0 +1,7 @@
+## AI-användning – 30 november 2026
+
+### Logg
+
+| Datum | Moment | Min fråga | AI förklarade | Egen insats |
+| --- | --- | --- | --- | --- |
+| 2026-11-30 | Team 7 – nftables, lägga till en regel | Hur lägger man in en rule i nftables med ett kommando? | Förklarade hur man lägger till en regel i nftables med kommandot `sudo nft add rule`. Gav ett exempel på hur man tillåter inkommande SSH-trafik på port 22 med kommandot `sudo nft add rule inet filter input tcp dport 22 accept`. Förklarade att regeln läggs till i kedjan `input` i tabellen `filter`. | Ställde frågan om hur man lägger till en regel i nftables och upptäckte att reglerna endast sparas i minnet och inte automatiskt lokalt. Om servern hade kraschat skulle reglerna ha försvunnit och behövt läggas in igen. Jag insåg därför att nftables-konfigurationen måste sparas för att reglerna ska finnas kvar efter en omstart. |
