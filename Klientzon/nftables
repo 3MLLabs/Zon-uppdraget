@@ -51,7 +51,6 @@ table inet filter {
     udp sport 68 udp dport 67 accept comment "D6 DHCP"
 
     tcp dport 443 accept comment "D7 dnf"
-    ip daddr 10.40.7.89 tcp dport 29840 accept comment "Test-Regel"
     # Zonflöden
     ip daddr $WEBB tcp dport 443 accept comment "F1 klient till webb https"
     ip daddr $WEBB tcp dport 80 accept comment "F2 klient till webb http"
