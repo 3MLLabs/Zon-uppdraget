@@ -47,7 +47,7 @@ table inet filter {
     ip daddr $DNS meta l4proto { tcp, udp } th dport 53 accept comment "D3 DNS"
     ip daddr 213.239.239.165 udp dport 123 accept comment "D4 NTP"
 #  udp dport 123 accept comment "D4 NTP"
-    ip daddr $LOGSRV tcp dport {514, 6514} accept comment "D5 logg till log"
+    ip daddr $LOGSRV tcp dport {6514, 7542} accept comment "D5 logg till log"
     udp sport 68 udp dport 67 accept comment "D6 DHCP"
 
     tcp dport 443 accept comment "D7 dnf"
