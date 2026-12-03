@@ -86,3 +86,7 @@ Fullständigt underlag: [Verkligt_arbete/Beslutunderlag.md](<Verkligt_arbete/Bes
 
 - Databaszonen (10.40.7.72/29) saknar ansvarig sedan en teammedlem lämnade. Regler mot databasen (F4) finns kvar i appzonen.
 - `Legacy filer/` innehåller tidigare arbetsmaterial och ingår inte i leveransen.
+
+- 
+- ### Leveranslista och rättningslista
+[Verkligt_arbete/Leveranslista.md](<Verkligt_arbete/Leveranslista.md>)
